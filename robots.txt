@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lunarnewyear.protechsystems.lk/sitemap.xml
