@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Imperial red and gold Lunar New Year countdown with swaying lanterns, cherry blossoms, fireworks, and dynamic zodiac animal." />
+  <title>Lunar New Year Countdown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Serif+SC:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Swaying Silk Red Lanterns & Auspicious Cloud Motif -->
+  <div class="lunar-scene" aria-hidden="true">
+    <svg class="red-lantern left" viewBox="0 0 120 260">
+      <line x1="60" y1="0" x2="60" y2="52" stroke="#f7cf6a" stroke-width="2.5" />
+      <rect x="44" y="50" width="32" height="10" rx="3" fill="#f7cf6a" />
+      <ellipse cx="60" cy="108" rx="46" ry="52" fill="#d91c24" stroke="#f7cf6a" stroke-width="2.5" />
+      <ellipse cx="60" cy="108" rx="26" ry="52" fill="none" stroke="rgba(247, 207, 106, 0.55)" stroke-width="1.5" />
+      <text x="60" y="122" text-anchor="middle" fill="#ffe69b" font-size="38" font-family="serif">福</text>
+      <rect x="44" y="156" width="32" height="10" rx="3" fill="#f7cf6a" />
+      <path d="M52,166 L48,225 M60,166 L60,236 M68,166 L72,225" stroke="#f7cf6a" stroke-width="2.5" stroke-linecap="round" />
+    </svg>
+
+    <svg class="red-lantern right" viewBox="0 0 120 260">
+      <line x1="60" y1="0" x2="60" y2="72" stroke="#f7cf6a" stroke-width="2.5" />
+      <rect x="44" y="70" width="32" height="10" rx="3" fill="#f7cf6a" />
+      <ellipse cx="60" cy="126" rx="44" ry="50" fill="#d91c24" stroke="#f7cf6a" stroke-width="2.5" />
+      <ellipse cx="60" cy="126" rx="24" ry="50" fill="none" stroke="rgba(247, 207, 106, 0.55)" stroke-width="1.5" />
+      <text x="60" y="140" text-anchor="middle" fill="#ffe69b" font-size="36" font-family="serif">春</text>
+      <rect x="44" y="172" width="32" height="10" rx="3" fill="#f7cf6a" />
+      <path d="M52,182 L48,236 M60,182 L60,248 M68,182 L72,236" stroke="#f7cf6a" stroke-width="2.5" stroke-linecap="round" />
+    </svg>
+  </div>
+
+  <!-- Minimal Controls -->
+  <div class="controls" role="toolbar" aria-label="Countdown controls">
+    <button id="sound-btn" class="ctrl-btn" type="button" aria-pressed="false" aria-label="Toggle pentatonic chime sound" title="Sound: Off">
+      <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+      <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+    </button>
+    <button id="share-btn" class="ctrl-btn" type="button" aria-label="Copy link" title="Copy Link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="18" cy="5" r="3" />
+        <circle cx="6" cy="12" r="3" />
+        <circle cx="18" cy="19" r="3" />
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+      </svg>
+    </button>
+    <button id="fullscreen-btn" class="ctrl-btn" type="button" aria-label="Toggle fullscreen" title="Fullscreen">
+      <svg class="icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 3 21 3 21 9" />
+        <polyline points="9 21 3 21 3 15" />
+        <line x1="21" y1="3" x2="14" y2="10" />
+        <line x1="3" y1="21" x2="10" y2="14" />
+      </svg>
+      <svg class="icon-compress" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="4 14 10 14 10 20" />
+        <polyline points="20 10 14 10 14 4" />
+        <line x1="14" y1="10" x2="21" y2="3" />
+        <line x1="3" y1="21" x2="10" y2="14" />
+      </svg>
+    </button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="final-pulse" class="final-pulse" aria-hidden="true"></div>
+
+  <main class="stage" id="stage">
+    <!-- Dynamic Zodiac Medallion -->
+    <div class="zodiac-medallion" id="zodiac-medallion">
+      <span class="zodiac-char" id="zodiac-char">羊</span>
+      <span class="zodiac-text" id="zodiac-text">Year of the Fire Goat</span>
+    </div>
+
+    <header class="hero-header">
+      <p class="eyebrow" id="target-date-label">Spring Festival</p>
+      <h1 class="title">Lunar New Year</h1>
+      <div id="milestone-badge" class="milestone-badge" hidden></div>
+    </header>
+
+    <!-- Imperial Lacquer & Gold Lattice Cards -->
+    <section class="countdown" id="countdown" aria-live="polite" aria-atomic="true" aria-label="Time remaining until Lunar New Year">
+      <div class="lacquer-card" data-unit="days">
+        <div class="digits" id="days-digits"></div>
+        <span class="unit-label">Days</span>
+      </div>
+      <div class="lacquer-card" data-unit="hours">
+        <div class="digits" id="hours-digits"></div>
+        <span class="unit-label">Hours</span>
+      </div>
+      <div class="lacquer-card" data-unit="minutes">
+        <div class="digits" id="minutes-digits"></div>
+        <span class="unit-label">Minutes</span>
+      </div>
+      <div class="lacquer-card" data-unit="seconds">
+        <div class="digits" id="seconds-digits"></div>
+        <span class="unit-label">Seconds</span>
+      </div>
+    </section>
+
+    <div class="progress-wrap" aria-label="Progress toward Lunar New Year">
+      <div class="progress-meta">
+        <span id="progress-label">Spring Festival approaching</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <p class="fact-line" id="fact-text" aria-live="polite"></p>
+  </main>
+
+  <section class="celebration" id="celebration" aria-live="assertive" hidden>
+    <div class="celebration-card">
+      <p class="celebration-cn">恭喜发财 · 新年快乐</p>
+      <h2 class="celebration-title" id="celebration-title">Happy Lunar New Year!</h2>
+      <p class="celebration-sub" id="celebration-sub">Wishing you good fortune, vibrant lion dances, blooming blossoms, and endless prosperity.</p>
+      <p class="celebration-hint">Tap anywhere for red & gold fireworks</p>
+    </div>
+  </section>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
